@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Feliz Aniversário, Sandrinha! 🎉</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Caveat:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --coral:#FF6B6B;
+  --coral-deep:#E8505B;
+  --plum:#3B1F3A;
+  --cream:#FFF6EE;
+  --peach:#FFE1C6;
+  --gold:#FFC154;
+  --ink:#3B1F3A;
+  --white:#FFFFFF;
+  --shadow: 0 12px 30px rgba(59,31,58,0.15);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Poppins',sans-serif;
+  color:var(--ink);
+  background: radial-gradient(circle at 15% 10%, #FFEFDD 0%, var(--cream) 45%, #FFE7EC 100%);
+  min-height:100vh;
+  overflow-x:hidden;
+  position:relative;
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+}
+
+/* ---------- floating decoration layer ---------- */
+.deco-layer{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.deco{position:absolute;font-size:2rem;opacity:0.55;animation:float 8s ease-in-out infinite;filter:drop-shadow(0 6px 8px rgba(0,0,0,0.08));}
+.deco:nth-child(odd){animation-duration:10s;}
+@keyframes float{
+  0%,100%{transform:translateY(0) rotate(0deg);}
+  50%{transform:translateY(-28px) rotate(8deg);}
+}
+
+/* ---------- confetti burst ---------- */
+.confetti{position:fixed;top:-10px;width:8px;height:14px;z-index:5;opacity:0.9;border-radius:2px;pointer-events:none;}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;z-index:1;
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding: 6vh 5vw 4vh;
+}
+.eyebrow{
+  font-family:'Baloo 2',sans-serif;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  font-size:0.85rem;
+  font-weight:700;
+  color:var(--coral-deep);
+  background:var(--white);
+  border:2px solid var(--coral);
+  padding:6px 18px;
+  border-radius:50px;
+  box-shadow:var(--shadow);
+  opacity:0;
+  transform:translateY(-14px);
+  animation:dropIn .6s .2s forwards ease-out;
+}
+.headline{
+  font-family:'Baloo 2', sans-serif;
+  font-weight:800;
+  line-height:0.95;
+  margin-top:1.2rem;
+  font-size:clamp(2.6rem, 9vw, 6rem);
+  color:var(--plum);
+}
+.headline .accent{
+  color:var(--coral);
+  -webkit-text-stroke: 2px var(--plum);
+  display:block;
+}
+.headline span{
+  display:inline-block;
+  opacity:0;
+  transform:translateY(40px) rotate(-4deg);
+  animation:letterIn .55s forwards ease-out;
+}
+@keyframes letterIn{ to{opacity:1;transform:translateY(0) rotate(0deg);} }
+@keyframes dropIn{ to{opacity:1;transform:translateY(0);} }
+
+.nickname{
+  font-family:'Caveat',cursive;
+  font-weight:700;
+  color:var(--coral-deep);
+  font-size:clamp(1.8rem, 5vw, 2.6rem);
+  margin-top:0.3rem;
+  opacity:0;
+  animation:dropIn .6s 1.4s forwards ease-out;
+}
+
+.avatar{
+  margin-top:2.2rem;
+  width:min(46vw, 190px);
+  height:min(46vw, 190px);
+  border-radius:50%;
+  background:linear-gradient(135deg, var(--coral), var(--gold));
+  border:6px solid var(--white);
+  box-shadow:var(--shadow);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'Baloo 2',sans-serif;
+  font-weight:800;
+  font-size:clamp(3rem, 12vw, 5rem);
+  color:var(--white);
+  text-shadow:0 4px 10px rgba(0,0,0,0.15);
+  position:relative;
+  transform:scale(0);
+  animation:popIn .7s 1.7s forwards cubic-bezier(.34,1.56,.64,1);
+  cursor:pointer;
+  overflow:hidden;
+  transition:box-shadow .25s ease;
+}
+.avatar:hover{box-shadow:0 12px 30px rgba(59,31,58,0.28);}
+.avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+.avatar .placeholder-icon{font-size:2.2rem;}
+.avatar .placeholder-hint{
+  position:absolute;
+  bottom:-34px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:0.7rem;
+  font-family:'Poppins',sans-serif;
+  font-weight:500;
+  color:var(--coral-deep);
+  white-space:nowrap;
+}
+.avatar::after{
+  content:"🎂";
+  position:absolute;
+  font-size:2rem;
+  bottom:-10px;
+  right:-6px;
+  animation:float 3.5s ease-in-out infinite;
+  z-index:2;
+}
+@keyframes popIn{ to{transform:scale(1);} }
+
+/* ---------- second photo: polaroid ---------- */
+.polaroid-wrap{
+  display:flex;
+  justify-content:center;
+  margin: 1rem auto 0.5rem;
+}
+.polaroid{
+  background:var(--white);
+  padding:12px 12px 34px;
+  border-radius:6px;
+  box-shadow:var(--shadow);
+  width:min(70vw, 220px);
+  transform:rotate(-4deg);
+  cursor:pointer;
+  transition:transform .3s ease, box-shadow .3s ease;
+  position:relative;
+}
+.polaroid:hover{transform:rotate(0deg) scale(1.03); box-shadow:0 16px 34px rgba(59,31,58,0.22);}
+.polaroid .photo-slot{
+  width:100%;
+  aspect-ratio:1/1;
+  border-radius:2px;
+  background:var(--peach);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  color:var(--coral-deep);
+  gap:6px;
+}
+.polaroid .photo-slot img{width:100%;height:100%;object-fit:cover;}
+.polaroid .photo-slot .placeholder-icon{font-size:1.8rem;}
+.polaroid .photo-slot .placeholder-hint{
+  font-size:0.68rem;
+  font-family:'Poppins',sans-serif;
+  font-weight:500;
+  text-align:center;
+  padding:0 8px;
+}
+.polaroid .caption{
+  position:absolute;
+  bottom:8px;
+  left:0;right:0;
+  text-align:center;
+  font-family:'Caveat',cursive;
+  font-size:1.05rem;
+  color:var(--plum);
+}
+.photo-input{display:none;}
+
+.date-pill{
+  margin-top:1.6rem;
+  font-family:'Baloo 2', sans-serif;
+  font-weight:600;
+  background:var(--plum);
+  color:var(--cream);
+  padding:10px 26px;
+  border-radius:50px;
+  font-size:1rem;
+  letter-spacing:1px;
+  opacity:0;
+  transform:translateY(14px);
+  animation:dropIn .6s 2.1s forwards ease-out;
+}
+
+.cta{
+  margin-top:2.4rem;
+  font-family:'Baloo 2', sans-serif;
+  font-weight:700;
+  font-size:1.05rem;
+  background:var(--coral);
+  color:var(--white);
+  border:none;
+  padding:16px 34px;
+  border-radius:50px;
+  cursor:pointer;
+  box-shadow:0 10px 24px rgba(232,80,91,0.4);
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  opacity:0;
+  transform:translateY(14px) scale(0.9);
+  animation:dropIn .6s 2.4s forwards ease-out;
+  transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+.cta:hover{
+  transform:translateY(-3px) scale(1.03);
+  background:var(--coral-deep);
+  box-shadow:0 14px 28px rgba(232,80,91,0.5);
+}
+.cta:active{transform:translateY(0) scale(0.97);}
+.cta svg{width:22px;height:22px;transition:transform .3s;}
+.cta:hover svg{transform:rotate(-12deg) scale(1.15);}
+
+.scroll-hint{
+  margin-top:3rem;
+  font-size:0.8rem;
+  color:var(--plum);
+  opacity:0;
+  animation:dropIn .6s 2.8s forwards ease-out, bounceHint 2s 3.4s infinite;
+}
+@keyframes bounceHint{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(6px);} }
+
+/* ---------- reasons section ---------- */
+.reasons{
+  position:relative;z-index:1;
+  max-width:920px;
+  margin:0 auto;
+  padding: 4vh 6vw 8vh;
+}
+.reasons h2{
+  font-family:'Baloo 2', sans-serif;
+  text-align:center;
+  font-size:clamp(1.6rem, 4vw, 2.4rem);
+  color:var(--plum);
+  margin-bottom:2.2rem;
+}
+.reasons h2 em{color:var(--coral);font-style:normal;}
+.card-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1.4rem;
+}
+.card{
+  background:var(--white);
+  border-radius:20px;
+  padding:1.8rem 1.4rem;
+  box-shadow:var(--shadow);
+  text-align:center;
+  border:2px solid transparent;
+  transition:transform .3s ease, border-color .3s ease;
+}
+.card:hover{transform:translateY(-6px); border-color:var(--gold);}
+.card .emoji{font-size:2.2rem;display:block;margin-bottom:0.7rem;}
+.card h3{font-family:'Baloo 2',sans-serif;font-size:1.05rem;color:var(--coral-deep);margin-bottom:0.4rem;}
+.card p{font-size:0.88rem;line-height:1.5;color:#5c4a5b;}
+
+/* ---------- envelope modal ---------- */
+.overlay{
+  position:fixed;inset:0;
+  background:rgba(59,31,58,0.55);
+  backdrop-filter:blur(4px);
+  display:flex;align-items:center;justify-content:center;
+  z-index:50;
+  opacity:0;visibility:hidden;
+  transition:opacity .4s ease, visibility .4s ease;
+  padding:4vw;
+}
+.overlay.active{opacity:1;visibility:visible;}
+
+.letter-card{
+  position:relative;
+  width:min(560px, 100%);
+  max-height:88vh;
+  overflow-y:auto;
+  background:var(--white);
+  border-radius:22px;
+  padding: 2.6rem 2rem 2.2rem;
+  box-shadow:0 30px 60px rgba(0,0,0,0.35);
+  transform:scale(0.7) translateY(30px);
+  transition:transform .45s cubic-bezier(.34,1.56,.64,1);
+}
+.overlay.active .letter-card{transform:scale(1) translateY(0);}
+.letter-close{
+  position:absolute;top:14px;right:14px;
+  width:34px;height:34px;
+  border-radius:50%;
+  background:var(--peach);
+  border:none;
+  font-size:1.1rem;
+  cursor:pointer;
+  color:var(--coral-deep);
+  display:flex;align-items:center;justify-content:center;
+  transition:background .2s;
+}
+.letter-close:hover{background:var(--coral);color:var(--white);}
+.letter-seal{
+  width:60px;height:60px;border-radius:50%;
+  background:linear-gradient(135deg, var(--coral), var(--coral-deep));
+  color:var(--white);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;
+  margin:0 auto 1rem;
+  box-shadow:0 6px 14px rgba(232,80,91,0.4);
+}
+.letter-title{
+  font-family:'Caveat',cursive;
+  font-weight:700;
+  text-align:center;
+  font-size:2.1rem;
+  color:var(--plum);
+  margin-bottom:0.2rem;
+}
+.letter-sub{
+  text-align:center;
+  font-size:0.8rem;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--coral-deep);
+  font-weight:600;
+  margin-bottom:1.4rem;
+}
+.letter-body{
+  font-family:'Caveat', cursive;
+  font-size:1.35rem;
+  line-height:1.6;
+  color:#3f2b3e;
+  min-height:180px;
+  white-space:pre-wrap;
+}
+.letter-body .cursor{
+  display:inline-block;
+  width:2px;height:1.1em;
+  background:var(--coral-deep);
+  vertical-align:middle;
+  animation:blink 0.9s steps(1) infinite;
+}
+@keyframes blink{50%{opacity:0;}}
+.letter-signature{
+  margin-top:1.4rem;
+  text-align:right;
+  font-family:'Caveat',cursive;
+  font-size:1.5rem;
+  color:var(--coral-deep);
+  opacity:0;
+  transition:opacity .6s ease;
+}
+.letter-signature.show{opacity:1;}
+
+footer{
+  position:relative;z-index:1;
+  text-align:center;
+  padding: 2rem 1rem 2.6rem;
+  font-size:0.8rem;
+  color:#8a7089;
+}
+footer .heart{color:var(--coral);}
+
+/* ---------- responsive ---------- */
+@media (max-width:760px){
+  .card-grid{grid-template-columns:1fr;}
+  .headline{letter-spacing:1px;}
+}
+@media (max-width:420px){
+  .cta{padding:14px 26px;font-size:0.95rem;}
+  .eyebrow{font-size:0.72rem;padding:5px 14px;}
+  .letter-card{padding:2.2rem 1.2rem 1.8rem;}
+}
+</style>
+</head>
+<body>
+
+<div class="deco-layer" id="decoLayer"></div>
+
+<section class="hero">
+  <span class="eyebrow">10 de Julho · Dia especial</span>
+  <h1 class="headline" id="headline"></h1>
+  <p class="nickname">para a minha Sandrinha 💕</p>
+
+  <!-- FOTO PRINCIPAL: troca o src abaixo pelo caminho da tua imagem (ex: "foto1.jpg") -->
+  <div class="avatar">
+    <img src="1.jpeg" alt="Foto da Sandrinha" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'placeholder-icon',textContent:'📷'}))">
+  </div>
+
+  <div class="polaroid-wrap">
+    <div class="polaroid">
+      <!-- SEGUNDA FOTO: troca o src abaixo pelo caminho da tua imagem (ex: "foto2.jpg") -->
+      <div class="photo-slot">
+        <img src="WhatsApp Image 2026-07-10 at 07.19.59.jpeg" alt="Segunda foto" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'placeholder-icon',textContent:'🖼️'}))">
+      </div>
+      <div class="caption">minha jogadora favorita 💕</div>
+    </div>
+  </div>
+
+  <div class="date-pill">🎈 Mais um ano de vida, Princesa!</div>
+
+  <button class="cta" id="openLetter">
+    Ler a carta que escrevi para ti
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M22 6 12 13 2 6"/></svg>
+  </button>
+
+  <div class="scroll-hint">↓ desliza para ver mais</div>
+</section>
+
+<section class="reasons">
+  <h2>Só <em>algumas</em> razões para celebrar hoje</h2>
+  <div class="card-grid">
+    <div class="card">
+      <span class="emoji">😄</span>
+      <h3>O teu sorriso</h3>
+      <p>Que ilumina qualquer sala em que entras.</p>
+    </div>
+    <div class="card">
+      <span class="emoji">🤗</span>
+      <h3>O teu coração</h3>
+      <p>Sempre pronto a ouvir e a apoiar quem precisa.</p>
+    </div>
+    <div class="card">
+      <span class="emoji">✨</span>
+      <h3>A tua força</h3>
+      <p>Que inspira quem está à tua volta todos os dias. Poxa, voce é forte pra krlh, com tantos problemas, but you keep going.</p>
+    </div>
+  </div>
+</section>
+
+<footer>feito com <span class="heart">♥</span> para a Sandrinha</footer>
+
+<div class="overlay" id="overlay">
+  <div class="letter-card">
+    <button class="letter-close" id="closeLetter">✕</button>
+    <div class="letter-seal">💌</div>
+    <div class="letter-title">Para a Sandrinha</div>
+    <div class="letter-sub">Feliz Aniversário</div>
+    <div class="letter-body" id="letterBody"><span class="cursor"></span></div>
+    <div class="letter-signature" id="letterSig">Com carinho, sempre. 💕</div>
+  </div>
+</div>
+
+<script>
+/* ---------- headline typing-in animation ---------- */
+const headlineEl = document.getElementById('headline');
+const line1 = "Feliz";
+const line2 = "Aniversário";
+function buildLine(text, delayStart){
+  const wrap = document.createElement('span');
+  wrap.style.display = 'block';
+  if(text === line2) wrap.classList.add('accent');
+  [...text].forEach((ch,i)=>{
+    const s = document.createElement('span');
+    s.textContent = ch;
+    s.style.animationDelay = (delayStart + i*0.05) + 's';
+    wrap.appendChild(s);
+  });
+  return wrap;
+}
+headlineEl.appendChild(buildLine(line1, 0.3));
+headlineEl.appendChild(buildLine(line2, 0.9));
+
+/* ---------- floating decorations ---------- */
+const decoEmojis = ["🎈","🎉","✨","🌸","🎂","💫","🎊"];
+const decoLayer = document.getElementById('decoLayer');
+const decoCount = window.innerWidth < 600 ? 8 : 14;
+for(let i=0;i<decoCount;i++){
+  const el = document.createElement('span');
+  el.className = 'deco';
+  el.textContent = decoEmojis[i % decoEmojis.length];
+  el.style.left = Math.random()*94 + 'vw';
+  el.style.top = Math.random()*94 + 'vh';
+  el.style.animationDelay = (Math.random()*4) + 's';
+  el.style.fontSize = (1.2 + Math.random()*1.6) + 'rem';
+  decoLayer.appendChild(el);
+}
+
+/* ---------- confetti burst on load ---------- */
+function burstConfetti(count){
+  const colors = ['#FF6B6B','#FFC154','#FFE1C6','#3B1F3A','#FFFFFF'];
+  for(let i=0;i<count;i++){
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random()*100 + 'vw';
+    c.style.background = colors[Math.floor(Math.random()*colors.length)];
+    c.style.transform = `rotate(${Math.random()*360}deg)`;
+    document.body.appendChild(c);
+    const duration = 2500 + Math.random()*2000;
+    const drift = (Math.random()-0.5) * 200;
+    c.animate([
+      { transform: c.style.transform + ' translate(0,0)', opacity:1 },
+      { transform: `rotate(${Math.random()*720}deg) translate(${drift}px, 100vh)`, opacity:0.9 }
+    ], { duration, easing:'ease-in', fill:'forwards' });
+    setTimeout(()=>c.remove(), duration + 100);
+  }
+}
+window.addEventListener('load', ()=> setTimeout(()=>burstConfetti(window.innerWidth<600?24:50), 2200));
+
+/* ---------- letter modal ---------- */
+const overlay = document.getElementById('overlay');
+const openBtn = document.getElementById('openLetter');
+const closeBtn = document.getElementById('closeLetter');
+const letterBody = document.getElementById('letterBody');
+const letterSig = document.getElementById('letterSig');
+
+const letterText = "Sandrinha,\n\nHoje o dia é todo teu. Quero que saibas o quanto a tua presença na minha vida vale para mim, és dessas pessoas que tornam os dias mais leves só por estarem por perto, me mandando fotos aleatorias ksksk Amoo.\n\nQue este novo ano de vida te traga saúde, muitas gargalhadas e todas as coisas boas que mereces. Que os teus sonhos deste ano se realizem, um a um. E eu espero estar la, de perto, contigo.\n\nObrigado por seres exactamente quem és. Parabéns, Sandrinha!";
+
+let typingInterval = null;
+let typed = false;
+
+function typeLetter(){
+  if(typed) return;
+  typed = true;
+  letterBody.innerHTML = '<span class="cursor"></span>';
+  let i = 0;
+  typingInterval = setInterval(()=>{
+    if(i < letterText.length){
+      letterBody.textContent = letterText.slice(0, i+1);
+      const cur = document.createElement('span');
+      cur.className = 'cursor';
+      letterBody.appendChild(cur);
+      i++;
+    } else {
+      clearInterval(typingInterval);
+      letterSig.classList.add('show');
+    }
+  }, 22);
+}
+
+function openLetter(){
+  overlay.classList.add('active');
+  document.body.style.overflow = 'hidden';
+  setTimeout(typeLetter, 350);
+}
+function closeLetterFn(){
+  overlay.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+openBtn.addEventListener('click', openLetter);
+closeBtn.addEventListener('click', closeLetterFn);
+overlay.addEventListener('click', (e)=>{ if(e.target === overlay) closeLetterFn(); });
+document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape' && overlay.classList.contains('active')) closeLetterFn(); });
+</script>
+</body>
+</html>
